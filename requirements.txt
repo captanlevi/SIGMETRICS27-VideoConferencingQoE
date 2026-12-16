@@ -1,0 +1,5 @@
+network_core==0.10.2
+numpy
+pandas
+pytz
+openpyxl  # only needed for .xlsx event logs
