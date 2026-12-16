@@ -4,6 +4,7 @@ from .dataModels import PacketType
 from .utils import convertUNIXToDT
 
 import datetime
+import numpy as np
 
 
 def filterConnections(
@@ -135,3 +136,41 @@ def getPacketsInInterval(
         return []
 
     return packet_stream[left : right + 1]
+
+
+def normalizePacketStream(packet_stream: list[PacketInfo]) -> dict:
+    def normIAT(iat: np.ndarray, limit=200) -> np.ndarray:
+        """
+        iats are in miliseconds
+        """
+        iat = np.clip(iat, 0, limit)  # Same as capping
+        return np.log1p(iat) / np.log1p(limit)
+
+    sizes = np.array([p.length for p in packet_stream])
+    times = np.array([p.timestamp * 100 for p in packet_stream])
+    iats = np.diff(times) if len(times) > 1 else np.array([])
+
+    ssrcs = [
+        p.rtp_header["ssrc"] if p.rtp_header is not None else "unk"
+        for p in packet_stream
+    ]
+
+    rtp_timestamps = [
+        p.rtp_header["timestamp"] if p.rtp_header is not None else -1
+        for p in packet_stream
+    ]
+
+    return {
+        "mean_size": sizes.mean(),
+        "std_size": sizes.std(),
+        "burstiness": (sizes.max() - sizes.min()) / (sizes.mean() + 1e-5),
+        "mean_iat": iats.mean(),
+        "std_iat": iats.std(),
+        "packet_count": len(sizes),
+        "unique_sizes": len(set(sizes)),
+        "lengths": (sizes / 1500).tolist(),
+        "iats": [0] + normIAT(iats).tolist(),
+        "ssrcs": ssrcs,
+        "rtp_timestamps": rtp_timestamps,
+        "timestamps": [p.timestamp for p in packet_stream],
+    }
