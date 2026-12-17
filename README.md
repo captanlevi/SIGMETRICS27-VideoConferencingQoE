@@ -1,17 +1,19 @@
 # Precise Measurement of Real-Time Video Conferencing User Experience with Only Volumetric Characteristics
 
 Rushi Jayeshkumar Babaria, Minzhao Lyu, Vijay Sivaraman.
-In Proc. ACM SIGMETRICS, 2027. <!-- TODO: confirm venue string, add DOI and arXiv links -->
+Proceedings of the ACM on Measurement and Analysis of Computing Systems (ACM SIGMETRICS), 2027.
 
 ```bibtex
-@inproceedings{babaria_precise_2027,
-  author    = {Babaria, Rushi Jayeshkumar and Lyu, Minzhao and Sivaraman, Vijay},
-  title     = {Precise Measurement of Real-Time Video Conferencing User Experience with Only Volumetric Characteristics},
-  booktitle = {Proc. ACM SIGMETRICS},
-  year      = {2027}
+@article{babaria2027videoconferencing,
+  title = {Precise Measurement of Real-Time Video Conferencing User Experience with Only Volumetric Characteristics},
+  author = {Babaria, Rushi Jayeshkumar and Lyu, Minzhao and Sivaraman, Vijay},
+  journal = {Proceedings of the ACM on Measurement and Analysis of Computing Systems},
+  volume = {11},
+  number = {1},
+  pages = {1--29},
+  year = {2027},
 }
 ```
-<!-- TODO: complete the BibTeX entry (month, address, doi) once the paper is published -->
 
 This repo turns packet captures of Google Meet, Microsoft Teams and Zoom
 sessions into labelled units for training and testing models: the packets a
@@ -20,16 +22,17 @@ audio and video channel in it.
 
 ## Dataset
 
-56 conferencing sessions (over 60 hours) with two to five participants, each
-following a timed script. It is shared on our cloud drive: **TODO: dataset link**.
+54 conferencing sessions with two to five participants, each following a timed
+script. Download them from our
+[dataset page](https://minzhaolyu.github.io/dataset/MultimediaNetworkTrafficDataset),
+under "Video Conferencing".
 
-<!-- TODO: confirm this matches the layout on the drive -->
 ```
 data/
-├── <platform>/                    Meet | Teams | Zoom
+├── <platform>/                    GoogleMeet | Teams | Zoom
 │   ├── session_<N>/
 │   │   ├── <participant>.pcapng   traffic captured at this participant
-│   │   ├── <participant>.xlsx     what this participant did and when (.xlsx or .csv)
+│   │   ├── <participant>.csv      what this participant did and when
 │   │   └── ...
 ```
 
